@@ -1,853 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natasha Kandie | Portfolio</title>
-  <style>
-    :root {
-      --bg: #f7f4ef;
-      --surface: #ffffff;
-      --ink: #1d252c;
-      --muted: #69737d;
-      --line: #ded8ce;
-      --accent: #0f766e;
-      --accent-2: #c2410c;
-      --accent-soft: #d7f4ee;
-      --shadow: 0 18px 50px rgba(33, 38, 43, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(180deg, #fbfaf7 0%, var(--bg) 50%, #edf7f4 100%);
-      line-height: 1.6;
-    }
-
-    body.loaded .hero-copy,
-    body.loaded .portrait-panel {
-      animation: riseIn 700ms ease both;
-    }
-
-    body.loaded .portrait-panel {
-      animation-delay: 160ms;
-    }
-
-    body.dark {
-      --bg: #101820;
-      --surface: #17212b;
-      --ink: #f5f7f8;
-      --muted: #bdc7cf;
-      --line: #2a3947;
-      --accent: #5eead4;
-      --accent-2: #fb923c;
-      --accent-soft: rgba(94, 234, 212, 0.12);
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
-      background: linear-gradient(180deg, #0d141b 0%, var(--bg) 52%, #122820 100%);
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .page-shell {
-      width: calc(100% - 32px);
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(247, 244, 239, 0.88);
-      border-bottom: 1px solid var(--line);
-    }
-
-    body.dark .topbar {
-      background: rgba(16, 24, 32, 0.88);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      gap: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      letter-spacing: 0;
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      animation: softPulse 3.8s ease-in-out infinite;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-links a,
-    .theme-button,
-    .button {
-      min-height: 42px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .nav-links a {
-      padding: 9px 12px;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-      background: var(--surface);
-      border-color: var(--line);
-    }
-
-    .theme-button {
-      display: inline-grid;
-      place-items: center;
-      width: 42px;
-      color: var(--ink);
-      background: var(--surface);
-      border-color: var(--line);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      align-items: center;
-      gap: 48px;
-      min-height: calc(100vh - 72px);
-      padding: 64px 0 56px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      color: var(--accent-2);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      max-width: 11ch;
-      margin-bottom: 20px;
-      font-size: 5.8rem;
-      line-height: 0.92;
-      letter-spacing: 0;
-    }
-
-    .typing-target::after {
-      content: "";
-      display: inline-block;
-      width: 0.09em;
-      height: 0.78em;
-      margin-left: 0.08em;
-      background: var(--accent-2);
-      animation: blink 900ms steps(2, start) infinite;
-      vertical-align: -0.04em;
-    }
-
-    .intro {
-      max-width: 660px;
-      color: var(--muted);
-      font-size: 1.2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 11px 18px;
-      color: #fff;
-      background: var(--accent);
-      box-shadow: var(--shadow);
-    }
-
-    .button.secondary {
-      color: var(--ink);
-      background: var(--surface);
-      border-color: var(--line);
-      box-shadow: none;
-    }
-
-    .button:hover,
-    .theme-button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .button::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: translateX(-120%);
-      transition: transform 500ms ease;
-    }
-
-    .button:hover::after {
-      transform: translateX(120%);
-    }
-
-    .portrait-panel {
-      position: relative;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: var(--shadow);
-    }
-
-    body.dark .portrait-panel {
-      background: rgba(23, 33, 43, 0.78);
-    }
-
-    .portrait {
-      display: grid;
-      place-items: center;
-      min-height: 430px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(15, 118, 110, 0.82), rgba(194, 65, 12, 0.72));
-      background-size: cover;
-      color: #fff;
-      text-align: center;
-      animation: backgroundDrift 12s ease-in-out infinite alternate;
-    }
-
-    .avatar {
-      display: grid;
-      place-items: center;
-      width: 240px;
-      height: 240px;
-      border: 6px solid rgba(255, 255, 255, 0.82);
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
-      font-size: 6rem;
-      font-weight: 900;
-      transition: transform 220ms ease, box-shadow 220ms ease;
-    }
-
-    .portrait-panel:hover .avatar {
-      transform: rotate(-3deg) scale(1.04);
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.32),
-        0 20px 50px rgba(0, 0, 0, 0.22);
-    }
-
-    .quick-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .fact {
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-    }
-
-    .fact strong {
-      display: block;
-      font-size: 1.3rem;
-      line-height: 1;
-    }
-
-    .fact span {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    section {
-      padding: 72px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 26px;
-    }
-
-    h2 {
-      margin-bottom: 0;
-      font-size: 3rem;
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .section-heading p {
-      max-width: 440px;
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .about-grid,
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .panel {
-      min-height: 100%;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      box-shadow: 0 12px 34px rgba(33, 38, 43, 0.06);
-      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-    }
-
-    .panel:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 18px 42px rgba(33, 38, 43, 0.12);
-    }
-
-    .panel.feature {
-      grid-column: span 2;
-      background:
-        linear-gradient(135deg, var(--accent-soft), transparent 70%),
-        var(--surface);
-    }
-
-    .panel h3 {
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .panel p,
-    .panel li {
-      color: var(--muted);
-    }
-
-    .skill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      margin: 18px 0 0;
-      list-style: none;
-    }
-
-    .skill-list li {
-      padding: 8px 11px;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--accent-soft);
-      font-weight: 700;
-      transform-origin: center;
-      transition: transform 180ms ease, background 180ms ease;
-    }
-
-    .skill-list li:hover {
-      transform: translateY(-3px) scale(1.04);
-      background: var(--surface);
-    }
-
-    .project-card {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-card.is-active {
-      transform: translateY(-8px);
-      border-color: var(--accent);
-    }
-
-    .project-card::before {
-      content: "";
-      display: block;
-      width: 100%;
-      height: 8px;
-      margin: -24px -24px 20px;
-      padding-right: 48px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    .project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .project-meta span {
-      padding: 6px 9px;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .contact-panel {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 24px;
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background:
-        linear-gradient(135deg, var(--accent-soft), transparent 68%),
-        var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .contact-panel p {
-      max-width: 620px;
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 28px 0 40px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 650ms ease, transform 650ms ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 20;
-      width: 320px;
-      max-width: calc(100% - 36px);
-      padding: 12px 14px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(16px);
-      transition: opacity 220ms ease, transform 220ms ease;
-      font-weight: 700;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes riseIn {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes softPulse {
-      0%,
-      100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.06);
-      }
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    @keyframes backgroundDrift {
-      from {
-        background-position: 50% 50%;
-      }
-
-      to {
-        background-position: 58% 42%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 1ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @media (max-width: 840px) {
-      .nav {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 14px 0;
-      }
-
-      .nav-links {
-        width: 100%;
-        overflow-x: auto;
-        padding-bottom: 2px;
-      }
-
-      .hero,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 0;
-        padding-top: 44px;
-      }
-
-      .portrait {
-        min-height: 340px;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .about-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .panel.feature {
-        grid-column: auto;
-      }
-
-      .quick-facts {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .page-shell {
-        width: calc(100% - 22px);
-      }
-
-      .nav-links a {
-        padding-inline: 10px;
-      }
-
-      .hero-actions,
-      .contact-panel .hero-actions {
-        flex-direction: column;
-      }
-
-      .button {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <nav class="nav page-shell" aria-label="Primary navigation">
-      <a class="brand" href="#home" aria-label="Natasha Kandie home">
-        <span class="brand-mark">NK</span>
-        <span>Natasha Kandie</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-button" id="themeToggle" type="button" aria-label="Change theme" title="Change theme">T</button>
-      </div>
-    </nav>
-  </header>
-
-  <main id="home" class="page-shell">
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-copy">
-        <p class="eyebrow">Web Developer / Designer / Creator</p>
-        <h1 class="typing-target" data-text="Hi, I'm Natasha.">Hi, I'm Natasha.</h1>
-        <p class="intro">
-          I build clean, friendly websites with thoughtful layouts, smooth interactions, and a focus on making ideas easy to use.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#projects">View Projects</a>
-          <a class="button secondary" href="mailto:youremail@example.com">Email Me</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Natasha Kandie | Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav page-shell" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Natasha Kandie home">
+          <span class="brand-mark">NK</span>
+          <span>Natasha Kandie</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <button
+            class="theme-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Change theme"
+            title="Change theme"
+          >
+            T
+          </button>
         </div>
-      </div>
+      </nav>
+    </header>
 
-      <aside class="portrait-panel" aria-label="Profile highlight">
-        <div class="portrait">
-          <div class="avatar" aria-hidden="true">NK</div>
-        </div>
-        <div class="quick-facts" aria-label="Quick facts">
-          <div class="fact">
-            <strong>3+</strong>
-            <span>Projects</span>
-          </div>
-          <div class="fact">
-            <strong>Web</strong>
-            <span>Focus</span>
-          </div>
-          <div class="fact">
-            <strong>UI</strong>
-            <span>Design</span>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="about" class="reveal">
-      <div class="section-heading">
-        <h2>About</h2>
-        <p>A short snapshot of what I enjoy building and the tools I am growing with.</p>
-      </div>
-
-      <div class="about-grid">
-        <article class="panel feature">
-          <h3>Creative problem solver</h3>
-          <p>
-            I enjoy turning ideas into interactive websites that feel clear, useful, and polished. My work combines structure, design, and curiosity.
+    <main id="home" class="page-shell">
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-copy">
+          <p class="eyebrow">Web Developer / Designer / Creator</p>
+          <h1 class="typing-target" data-text="Hi, I'm Natasha.">
+            Hi, I'm Natasha.
+          </h1>
+          <p class="intro">
+            I build clean, friendly websites with thoughtful layouts, smooth
+            interactions, and a focus on making ideas easy to use.
           </p>
-          <ul class="skill-list" aria-label="Skills">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>Responsive Design</li>
-            <li>UI Design</li>
-          </ul>
-        </article>
+          <div class="hero-actions">
+            <a class="button" href="#projects">View Projects</a>
+            <a class="button secondary" href="mailto:youremail@example.com"
+              >Email Me</a
+            >
+          </div>
+        </div>
 
-        <article class="panel">
-          <h3>What I care about</h3>
+        <aside class="portrait-panel" aria-label="Profile highlight">
+          <div class="portrait">
+            <div class="avatar" aria-hidden="true">NK</div>
+          </div>
+          <div class="quick-facts" aria-label="Quick facts">
+            <div class="fact">
+              <strong>3+</strong>
+              <span>Projects</span>
+            </div>
+            <div class="fact">
+              <strong>Web</strong>
+              <span>Focus</span>
+            </div>
+            <div class="fact">
+              <strong>UI</strong>
+              <span>Design</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-heading">
+          <h2>About</h2>
           <p>
-            Simple user journeys, readable code, beautiful details, and websites that work well on phones and desktops.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="reveal">
-      <div class="section-heading">
-        <h2>Projects</h2>
-        <p>Featured pieces you can personalize with links, screenshots, and short descriptions.</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="panel project-card" tabindex="0">
-          <h3>Portfolio Website</h3>
-          <p>A personal website for introducing myself, showing projects, and helping people contact me.</p>
-          <div class="project-meta">
-            <span>HTML</span>
-            <span>CSS</span>
-          </div>
-        </article>
-
-        <article class="panel project-card" tabindex="0">
-          <h3>Quiz Game</h3>
-          <p>An interactive JavaScript quiz experience with questions, scoring, and instant feedback.</p>
-          <div class="project-meta">
-            <span>JavaScript</span>
-            <span>Game UI</span>
-          </div>
-        </article>
-
-        <article class="panel project-card" tabindex="0">
-          <h3>To-Do List App</h3>
-          <p>A practical task tracker focused on clear actions, simple organization, and quick updates.</p>
-          <div class="project-meta">
-            <span>App</span>
-            <span>Productivity</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="reveal">
-      <div class="contact-panel">
-        <div>
-          <p class="eyebrow">Let's connect</p>
-          <h2>Have an idea or opportunity?</h2>
-          <p>
-            I am open to web projects, collaborations, and learning opportunities. Send me a message and I will get back to you.
+            A short snapshot of what I enjoy building and the tools I am growing
+            with.
           </p>
         </div>
-        <div class="hero-actions">
-          <a class="button" href="mailto:youremail@example.com">Email Me</a>
-          <a class="button secondary" href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noreferrer noopener">LinkedIn</a>
+
+        <div class="about-grid">
+          <article class="panel feature">
+            <h3>Creative problem solver</h3>
+            <p>
+              I enjoy turning ideas into interactive websites that feel clear,
+              useful, and polished. My work combines structure, design, and
+              curiosity.
+            </p>
+            <ul class="skill-list" aria-label="Skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Responsive Design</li>
+              <li>UI Design</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>What I care about</h3>
+            <p>
+              Simple user journeys, readable code, beautiful details, and
+              websites that work well on phones and desktops.
+            </p>
+          </article>
         </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <div class="section-heading">
+          <h2>Projects</h2>
+          <p>
+            Featured pieces you can personalize with links, screenshots, and
+            short descriptions.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="panel project-card" tabindex="0">
+            <h3>Portfolio Website</h3>
+            <p>
+              A personal website for introducing myself, showing projects, and
+              helping people contact me.
+            </p>
+            <div class="project-meta">
+              <span>HTML</span>
+              <span>CSS</span>
+            </div>
+          </article>
+
+          <article class="panel project-card" tabindex="0">
+            <h3>Quiz Game</h3>
+            <p>
+              An interactive JavaScript quiz experience with questions, scoring,
+              and instant feedback.
+            </p>
+            <div class="project-meta">
+              <span>JavaScript</span>
+              <span>Game UI</span>
+            </div>
+          </article>
+
+          <article class="panel project-card" tabindex="0">
+            <h3>To-Do List App</h3>
+            <p>
+              A practical task tracker focused on clear actions, simple
+              organization, and quick updates.
+            </p>
+            <div class="project-meta">
+              <span>App</span>
+              <span>Productivity</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Let's connect</p>
+            <h2>Have an idea or opportunity?</h2>
+            <p>
+              I am open to web projects, collaborations, and learning
+              opportunities. Send me a message and I will get back to you.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="mailto:youremail@example.com">Email Me</a>
+            <a
+              class="button secondary"
+              href="https://www.linkedin.com/in/yourprofile"
+              target="_blank"
+              rel="noreferrer noopener"
+              >LinkedIn</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="page-shell">
+        <p>&copy; 2026 Natasha Kandie. All rights reserved.</p>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer>
-    <div class="page-shell">
-      <p>&copy; 2026 Natasha Kandie. All rights reserved.</p>
-    </div>
-  </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const themeToggle = document.querySelector("#themeToggle");
-    const typingTarget = document.querySelector(".typing-target");
-    const revealItems = document.querySelectorAll(".reveal");
-    const projectCards = document.querySelectorAll(".project-card");
-    const toast = document.querySelector("#toast");
-    let toastTimer;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
-    }
-
-    function changeTheme() {
-      document.body.classList.toggle("dark");
-      const isDark = document.body.classList.contains("dark");
-      themeToggle.textContent = isDark ? "L" : "T";
-      showToast(isDark ? "Dark theme on" : "Light theme on");
-    }
-
-    function typeHeadline() {
-      const fullText = typingTarget.dataset.text;
-      let index = 0;
-      typingTarget.textContent = "";
-
-      const typeNext = () => {
-        typingTarget.textContent = fullText.slice(0, index);
-        index += 1;
-
-        if (index <= fullText.length) {
-          setTimeout(typeNext, 70);
-        }
-      };
-
-      typeNext();
-    }
-
-    function setActiveProject(card) {
-      projectCards.forEach((item) => item.classList.remove("is-active"));
-      card.classList.add("is-active");
-    }
-
-    let observer = null;
-
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver((entries, activeObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            activeObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.18 });
-    }
-
-    window.addEventListener("load", () => {
-      document.body.classList.add("loaded");
-      typeHeadline();
-      revealItems.forEach((item) => {
-        if (observer) {
-          observer.observe(item);
-        } else {
-          item.classList.add("visible");
-        }
-      });
-    });
-
-    themeToggle.addEventListener("click", changeTheme);
-    projectCards.forEach((card) => {
-      card.addEventListener("mouseenter", () => setActiveProject(card));
-      card.addEventListener("focusin", () => setActiveProject(card));
-      card.addEventListener("click", () => {
-        setActiveProject(card);
-        showToast(card.querySelector("h3").textContent + " selected");
-      });
-    });
-  </script>
-</body>
+    <script defer src="script.js"></script>
+  </body>
 </html>
